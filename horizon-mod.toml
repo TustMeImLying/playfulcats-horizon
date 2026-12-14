@@ -1,6 +1,6 @@
 id = "playfulcats"
 name = "PlayfulCats Port"
-version = "1.0.0+survival.2"
+version = "1.0.1"
 description = "Cats and kittens groom themselves, hug, groom one another, play together and play with dropped wool."
 authors = ["javaminer_", "All The Vibes port contributors"]
 api = "0.2"
