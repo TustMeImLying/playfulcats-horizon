@@ -1,0 +1,50 @@
+id = "playfulcats"
+name = "PlayfulCats Port"
+version = "1.0.0+survival.2"
+description = "Cats and kittens groom themselves, hug, groom one another, play together and play with dropped wool."
+authors = ["javaminer_", "All The Vibes port contributors"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+[native]
+game = "26.3"
+horizon = "8f83e5c85ae3b9a117f742e8d91170c5c9080a06"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[native.module]]
+id = "playfulcats-runtime"
+file = "crates/horizon-client/src/game.rs"
+name = "playfulcats"
+source = "src/runtime.rs"
+
+[[native.module]]
+id = "playfulcats-animation"
+file = "crates/horizon-client/src/game.rs"
+name = "playfulcats_animation"
+visibility = "pub"
+source = "src/animation.rs"
+
+[[native.mixin]]
+id = "playfulcats-tick"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_level_tick_pre"
+helper = "src/tick.rs"
+priority = 85
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+
+[[native.mixin]]
+id = "playfulcats-renderer"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client::game::native_mob_draw::Game::mod_living_renderer_geometry"
+helper = "src/render.rs"
+priority = 85
+bindings = [{name="game",ty="&crate::game::Game<'_>",value="self"},{name="mob",ty="&horizon_client::mobs::Mob",value="mob"},{name="partial",ty="f32",value="partial"},{name="camera",ty="glam::DVec3",value="camera"},{name="light",ty="u32",value="light"},{name="out",ty="&mut Vec<horizon_client::mesher::Vertex>",value="&mut *out"}]
+
+[[native.mixin]]
+id = "playfulcats-shutdown"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game::native_server_stopping"
+helper = "src/stop.rs"
+priority = 85
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
