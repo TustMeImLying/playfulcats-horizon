@@ -256,7 +256,7 @@ pub(super) fn render(game:&Game<'_>,mob:&Mob,partial:f32,camera:glam::DVec3,ligh
     let uv=[sprite.u0,sprite.v0,sprite.u1,sprite.v1];
     let base=render::base_transform(mob,partial,camera);
     render::draw(&model,base,&poses,uv,render::body_color(mob,partial),light,u32::from(render::red_overlay(mob)),out);
-    for layer in render::layers(mob,state.age) {
+    for layer in render::layers(mob,state.age,&game.mob_armor_layers(mob)) {
         if let (Some(model),Some(sprite))=(mob.kind.layer(&layer.model),game.gui.atlas.sprites.get(&*layer.texture)) {
             render::draw(model,base,&poses,[sprite.u0,sprite.v0,sprite.u1,sprite.v1],layer.color,light,u32::from(render::red_overlay(mob)),out);
         }
